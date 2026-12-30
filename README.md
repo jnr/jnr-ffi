@@ -6,7 +6,7 @@ hand, or using tools such as SWIG.
 ## Installation
 
 Latest version:
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.jnr/jnr-ffi/badge.svg)](https://search.maven.org/artifact/com.github.jnr/jnr-ffi)
+[![Maven Central](https://img.shields.io/maven-central/v/com.github.jnr/jnr-ffi)](https://search.maven.org/artifact/com.github.jnr/jnr-ffi)
 
 Apache Maven:
 
