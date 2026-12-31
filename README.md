@@ -50,6 +50,29 @@ public class HelloWorld {
 
 View more details in [our user documentation](./docs/README.md).
 
+## Build and run the example
+
+On Linux or macOS, use Maven 3.9.2 or later. Set `JAVA_HOME` to your JDK 17 installation and put `$JAVA_HOME/bin`
+on your `PATH`. The native test library also requires GNU Make and a C compiler.
+
+From the repository root, generate a local Maven toolchains file, then run the tests and package JNR-FFI.
+The version range matches JDK 17 update releases in the generated file.
+
+```sh
+mvn clean toolchains:generate-jdk-toolchains-xml -Dtoolchain.file=target/toolchains.xml
+mvn -t target/toolchains.xml '-Djnr.test.toolchain=[17,18)' package
+```
+
+Save the example above as `target/HelloWorld.java`. From the repository root, copy the runtime dependencies and
+use the Java source-file launcher to compile and run the example with the JAR you just built.
+
+```sh
+mvn dependency:copy-dependencies -DincludeScope=runtime
+java -cp 'target/*:target/dependency/*' target/HelloWorld.java
+```
+
+You should see `Hello World!`.
+
 ## Releasing
 
 Deploy artifacts to Sonatype Central with the following command:
